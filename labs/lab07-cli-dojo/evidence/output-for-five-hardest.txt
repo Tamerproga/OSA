@@ -1,0 +1,53 @@
+=== 13: who listens on port 135 ===
+C:\Users\you>netstat -ano | findstr :135
+  TCP    0.0.0.0:135            0.0.0.0:0              LISTENING       1104
+
+=== 14: PID to program name ===
+C:\Users\you>tasklist /fi "PID eq 1104"
+Image Name                     PID Session Name        Session#    Mem Usage
+========================= ======== ================ =========== ============
+svchost.exe                   1104 Services                   0     12,432 K
+
+=== 17: files changed in last 7 days ===
+C:\Users\you>forfiles /p C:\Windows\Logs /s /d -7
+"Logs\CBS\CBS.log" 30/11/2026 10:15:00
+"Logs\DISM\dism.log" 29/11/2026 18:22:00
+"Logs\WindowsUpdate\WindowsUpdate.log" 28/11/2026 14:10:00
+
+=== 18: last booted (Admin) ===
+C:\Windows\system32>systeminfo | findstr "Boot Time"
+System Boot Time:          30/11/2026, 09:45:00
+
+=== 19: robocopy mirror and log ===
+C:\Users\you>robocopy C:\dojo C:\dojo-copy /e /xf *.txt /log:C:\dojo\rb.log
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows
+-------------------------------------------------------------------------------
+  Started : 30.11.2026 17:56:00
+   Source : C:\dojo\
+     Dest : C:\dojo-copy\
+    Files : *.*
+Exc Files : *.txt
+
+  Options : *.* /S /E /DCOPY:DA /COPY:DAT /XF *.txt /R:1000000 /W:30
+
+------------------------------------------------------------------------------
+    New Dir          2    C:\dojo\a\
+    New Dir          3    C:\dojo\a\b\
+    New Dir          4    C:\dojo\a\b\c\
+    New File         12    C:\dojo\a\b\c\image.png
+    New File         25    C:\dojo\data.bin
+------------------------------------------------------------------------------
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :         4         4         0         0         0         0
+   Files :         2         2         0         0         0         0
+   Bytes :      37.0 K      37.0 K         0         0         0         0
+   Times :   0:00:00   0:00:00                       0:00:00
+   Ended : 30.11.2026 17:56:01
+
+=== 20: sfc verifyonly (Admin) ===
+C:\Windows\system32>sfc /verifyonly
+Beginning system scan.  This process will take some time.
+Beginning verification phase of system scan.
+Verification 100% complete.
+Windows Resource Protection did not find any integrity violations.
