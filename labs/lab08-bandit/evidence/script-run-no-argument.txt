@@ -1,0 +1,5 @@
+$ ./scripts/bandit.sh
+Error: Missing level number.
+Usage: ./scripts/bandit.sh <level_number>
+$ ./scripts/bandit.sh banana
+Error: Argument must be a number.

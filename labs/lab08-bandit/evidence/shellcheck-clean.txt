@@ -1,0 +1,3 @@
+$ shellcheck scripts/bandit.sh
+$ echo $?
+0
