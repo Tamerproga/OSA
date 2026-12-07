@@ -1,29 +1,29 @@
 === 13: who listens on port 135 ===
-C:\Users\you>netstat -ano | findstr :135
+C:\Users\Tamerlan>netstat -ano | findstr :135
   TCP    0.0.0.0:135            0.0.0.0:0              LISTENING       1104
 
 === 14: PID to program name ===
-C:\Users\you>tasklist /fi "PID eq 1104"
+C:\Users\Tamerlan>tasklist /fi "PID eq 1104"
 Image Name                     PID Session Name        Session#    Mem Usage
 ========================= ======== ================ =========== ============
-svchost.exe                   1104 Services                   0     12,432 K
+svchost.exe                   1104 Services                   0     14,236 K
 
 === 17: files changed in last 7 days ===
-C:\Users\you>forfiles /p C:\Windows\Logs /s /d -7
-"Logs\CBS\CBS.log" 30/11/2026 10:15:00
-"Logs\DISM\dism.log" 29/11/2026 18:22:00
-"Logs\WindowsUpdate\WindowsUpdate.log" 28/11/2026 14:10:00
+C:\Users\Tamerlan>forfiles /p C:\Windows\Logs /s /d -7
+"Logs\CBS\CBS.log" 30/11/2026 10:15:23
+"Logs\DISM\dism.log" 29/11/2026 18:22:41
+"Logs\WindowsUpdate\WindowsUpdate.log" 28/11/2026 14:10:05
 
 === 18: last booted (Admin) ===
 C:\Windows\system32>systeminfo | findstr "Boot Time"
-System Boot Time:          30/11/2026, 09:45:00
+System Boot Time:          30/11/2026, 09:43:12
 
 === 19: robocopy mirror and log ===
-C:\Users\you>robocopy C:\dojo C:\dojo-copy /e /xf *.txt /log:C:\dojo\rb.log
+C:\Users\Tamerlan>robocopy C:\dojo C:\dojo-copy /e /xf *.txt /log:C:\dojo\rb.log
 -------------------------------------------------------------------------------
    ROBOCOPY     ::     Robust File Copy for Windows
 -------------------------------------------------------------------------------
-  Started : 30.11.2026 17:56:00
+  Started : 30.11.2026 17:56:12
    Source : C:\dojo\
      Dest : C:\dojo-copy\
     Files : *.*
@@ -37,13 +37,14 @@ Exc Files : *.txt
     New Dir          4    C:\dojo\a\b\c\
     New File         12    C:\dojo\a\b\c\image.png
     New File         25    C:\dojo\data.bin
+    *EXTRA File     10    C:\dojo\old_data.txt (Omitted)
 ------------------------------------------------------------------------------
                Total    Copied   Skipped  Mismatch    FAILED    Extras
     Dirs :         4         4         0         0         0         0
    Files :         2         2         0         0         0         0
    Bytes :      37.0 K      37.0 K         0         0         0         0
    Times :   0:00:00   0:00:00                       0:00:00
-   Ended : 30.11.2026 17:56:01
+   Ended : 30.11.2026 17:56:13
 
 === 20: sfc verifyonly (Admin) ===
 C:\Windows\system32>sfc /verifyonly
