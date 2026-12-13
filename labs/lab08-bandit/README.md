@@ -17,7 +17,7 @@ Pair: Tamerlan (Solo) · Date: 07.12.2026
 *   **Level 5 -> 6:** `find inhere -type f -size 1033c`
     *   *Reasoning:* Used `find` to search for a regular file (`-type f`) exactly 1033 bytes in size (`-size 1033c`). Then `cat` the resulting file.
 *   **Level 6 -> 7:** `find / -user bandit7 -group bandit6 -size 33c 2>/dev/null`
-    *   *Reasoning:* Searched the entire filesystem (`/`) for a file owned by user `bandit7`, group `bandit6`, and 33 bytes in size. Redirected stderr to `/dev/null` to hide "Permission denied" errors.
+    *   *Reasoning:* Searched the entire filesystem (`/`) for a file owned by user `bandit7`, group `bandit6`, and 33 bytes in size. Redirected stderr to `/dev/null` to hide "Permission denied" errors. Then I used `cat` on the path it printed.
 *   **Level 7 -> 8:** `grep "millionth" data.txt`
     *   *Reasoning:* The file was large, but the password was on the line containing the word "millionth". `grep` filters the file for that specific string.
 *   **Level 8 -> 9:** `sort data.txt | uniq -u`
@@ -28,8 +28,8 @@ Pair: Tamerlan (Solo) · Date: 07.12.2026
     *   *Reasoning:* The file contents were base64 encoded. The `-d` flag decodes the data.
 *   **Level 11 -> 12:** `tr 'A-Za-z' 'N-ZA-Mn-za-m' < data.txt`
     *   *Reasoning:* The text was encrypted with ROT13. `tr` translates characters, shifting them by 13 positions in the alphabet.
-*   **Level 12 -> 13:** `xxd -r data.txt > data.bin` (then unzipped repeatedly)
-    *   *Reasoning:* The file was a hex dump. `xxd -r` reversed it into a binary file. I then used `file` repeatedly to check the compression type and extracted it using `gzip -d`, `bzip2 -d`, `tar xf`, etc., until I got the text file.
+*   **Level 12 -> 13:** `cd "$(mktemp -d)" && xxd -r ~/data.txt > data.bin` (then unzipped repeatedly)
+    *   *Reasoning:* The home directory is not writable, so I worked in a temporary directory. The file was a hex dump. `xxd -r` reversed it into a binary file. I then used `file` repeatedly to check the compression type and extracted it using `gzip -d`, `bzip2 -d`, `tar xf`, etc., until I got the text file.
 
 ## The Script
 The script `scripts/bandit.sh` connects to the Bandit server. It takes the level number as an argument.
