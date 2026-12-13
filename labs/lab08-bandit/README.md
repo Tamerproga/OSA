@@ -9,7 +9,7 @@ Pair: Tamerlan (Solo) · Date: 07.12.2026
 *   **Level 1 -> 2:** `cat ./-`
     *   *Reasoning:* The file was named `-`. Using `cat -` makes the terminal wait for standard input. Using `./-` explicitly tells `cat` to read the file in the current directory.
 *   **Level 2 -> 3:** `cat "./--spaces in this filename--"`
-    *   *Reasoning:* The filename contained spaces. Wrapping it in quotes prevents the shell from treating each word as a separate argument.
+    *   *Reasoning:* The filename starts and ends with -- and contains spaces, so ./ stops cat from reading it as an option and the quotes keep it as one argument.
 *   **Level 3 -> 4:** `ls -la inhere` then `cat inhere/...Hiding-From-You`
     *   *Reasoning:* The file was hidden. `ls -la` lists all files, including hidden ones (starting with a dot). Then `cat` was used on the exact hidden filename.
 *   **Level 4 -> 5:** `file inhere/*`
