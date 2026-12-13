@@ -1,17 +1,16 @@
-#!/bin/bash
+#!/usr/bin/env bash
+set -euo pipefail
 
-if [ -z "$1" ]; then
-    echo "Error: Missing level number."
-    echo "Usage: $0 <level_number>"
+if [[ $# -ne 1 ]]; then
+    echo "Error: exactly one argument (the level number) is required." >&2
+    echo "Usage: $0 <level-number>" >&2
     exit 1
 fi
 
-case "$1" in
-    ''|*[!0-9]*)
-        echo "Error: Argument must be a number."
-        exit 1
-        ;;
-esac
+if ! [[ $1 =~ ^[0-9]+$ ]]; then
+    echo "Error: '$1' is not a number." >&2
+    echo "Usage: $0 <level-number>" >&2
+    exit 1
+fi
 
-echo "Connecting to bandit$1..."
-ssh "bandit$1@bandit.labs.overthewire.org" -p 2220
+ssh -p 2220 "bandit$1@bandit.labs.overthewire.org"

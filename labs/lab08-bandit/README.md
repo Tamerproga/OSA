@@ -8,7 +8,7 @@ Pair: Tamerlan (Solo) · Date: 07.12.2026
     *   *Reasoning:* Connected via SSH using the provided credentials. Used `ls` to see a file named `readme`, then `cat` to print its contents.
 *   **Level 1 -> 2:** `cat ./-`
     *   *Reasoning:* The file was named `-`. Using `cat -` makes the terminal wait for standard input. Using `./-` explicitly tells `cat` to read the file in the current directory.
-*   **Level 2 -> 3:** `cat "spaces in this filename"`
+*   **Level 2 -> 3:** `cat "./--spaces in this filename--"`
     *   *Reasoning:* The filename contained spaces. Wrapping it in quotes prevents the shell from treating each word as a separate argument.
 *   **Level 3 -> 4:** `ls -la inhere` then `cat inhere/...Hiding-From-You`
     *   *Reasoning:* The file was hidden. `ls -la` lists all files, including hidden ones (starting with a dot). Then `cat` was used on the exact hidden filename.
@@ -33,6 +33,7 @@ Pair: Tamerlan (Solo) · Date: 07.12.2026
 
 ## The Script
 The script `scripts/bandit.sh` connects to the Bandit server. It takes the level number as an argument.
-- It refuses to run if the argument is missing (checks with `-z "$1"`).
-- It refuses to run if the argument is not a number (checks with a `case` regex).
+- It refuses to run if the argument is missing (checks with `$# -ne 1`).
+- It refuses to run if the argument is not a number (checks with `=~ ^[0-9]+$`).
 - It passes ShellCheck with no findings (exit code 0).
+- Error messages go to stderr, and the script uses `set -euo pipefail`.
