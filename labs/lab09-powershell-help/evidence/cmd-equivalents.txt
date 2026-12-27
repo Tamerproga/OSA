@@ -1,0 +1,1 @@
+Not done: macOS has no cmd.exe, so CMD equivalents were not run.
